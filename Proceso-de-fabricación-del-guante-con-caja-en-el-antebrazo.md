@@ -87,3 +87,21 @@ Una vez seleccionados los cables para los pines de tensión, ground, sda y sdl, 
 4. Cortar un fragmento de termocontraible y cubrir la soldadura aplicándole calor para de este modo sellar la soldadura y evitar que sucedan cortocircuitos, además de reforzar la conexión dándole cierta rigidez estructural.
 
 Repetir estos pasos hasta tener los cuatro cables bifurcados para los pines mencionados.
+
+# Soldar los cables a los sensores
+
+Colocar los sensores en una prensa o algún elemento para sostenerlos.
+
+Tenemos que pelar las puntas de los cables para soldarlos a los terminales de los sensores. Resulta de mucha ayuda pelar las puntas de los cables unos 3mm y además pincelar los cables expuestos con estaño, de esta forma le damos rigidez a esa punta y se inserta y sostiene más fácil en los terminales de los sensores mientras se sueldan.
+
+Entonces, hay que:
+1. Colocar los sensores en una prensa 
+2. Pelar los extremos de los cables unos 3mm
+3. Pincelarlos con estaño
+4. Introducir cada punta a soldar en el terminal correspondiente
+5. Soldar añadiendo estaño
+
+Repetir este proceso para todos los cables para todos los sensores.
+
+Para el pin de AD0 cabe mencionar antes que a éste se conecta un cable independiente (en contraposición a los cables bifurcados) cuyo otro extremo tiene que ser macho.
+
