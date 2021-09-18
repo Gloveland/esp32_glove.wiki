@@ -13,10 +13,13 @@
 * Tornillos M3 y destornillador de cruz
 * Tiras de velcro
 * Tiras de termocontraíble el más fino posible, preferible antes que la cinta aislante que también se puede usar
+* Multímetro
 
 Conviene tener
 * Una pinza
 * Una máquina de coser tal vez
+* Destronilladores de precisión
+
 
 ## Componentes electrónicos
 
@@ -47,5 +50,13 @@ Entonces
 ## MPU6050
 
 Estos sensores vienen sin los pines soldados, no obstante, en caso de que los hayamos soldado, efectuar lo mismo que se hizo con el esp32.
+
+## Step up Mt3608
+
+El step up viene con un potenciómetro que tenemos que regular para que al estar conectado a la batería de 3,7V la tensión de salida sea de 5V.
+
+1. Soldar los cables del portapilas a los terminales de entrada del step up.
+2. Colocar la batería en el portapilas
+3. Con el multímetro medir la tensión de salida del step up y al mismo tiempo regular el potenciómetro: girar en sentido horario para incrementar la tensión hasta alcanzar los 5V que veremos en el multímetro.
 
 
