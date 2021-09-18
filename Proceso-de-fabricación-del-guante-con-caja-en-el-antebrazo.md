@@ -66,21 +66,21 @@ De los sensores vamos a utilizar 5 pines que deben estar conectados al esp32:
 * Pin de tensión
 * Pin de ground
 * Pin de SDA
-* Pin de SDL
+* Pin de SCL
 * Pin AD0
 
-En el esp32 vamos a tener un único pin de tensión, de ground, de sda y de sdl, por lo que han de ser compartidos por los 5 sensores (no así el pin de AD0, donde cada sensor va a tener uno asignado). Por este motivo es que vamos a tener que realizar una bifurcación en el cableado para poder derivar una terminación a cada uno de los sensores para los 4 pines mencionados.
+En el esp32 vamos a tener un único pin de tensión, de ground, de sda y de scl, por lo que han de ser compartidos por los 5 sensores (no así el pin de AD0, donde cada sensor va a tener uno asignado). Por este motivo es que vamos a tener que realizar una bifurcación en el cableado para poder derivar una terminación a cada uno de los sensores para los 4 pines mencionados.
 
 Antes de proceder con esto, tenemos que seleccionar los cables que vamos a utilizar. Vamos a seleccionar los cables dupont de 30cm. Conviene elegir un color de cable para cada uno de los pines para evitar confusiones y accidentalmente arruinar algún componente, por ejemplo
 * Pin de tensión --> cable rojo o naranja*
 * Pin de ground  --> cable negro o gris*
-* Pin de SDL --> cable azul o amarillo*
+* Pin de SCL --> cable azul o amarillo*
 * Pin de SDA --> cable verde o blanco*
 * Pin de AD0 --> cable marrón o morado*
 
 _*en caso de no tener suficientes cables del primer color_
 
-Una vez seleccionados los cables para los pines de tensión, ground, sda y sdl, vamos a preparar las bifurcaciones.
+Una vez seleccionados los cables para los pines de tensión, ground, sda y scl, vamos a preparar las bifurcaciones.
 1. Extraer los terminales de los cables dupont ya que no los vamos a usar
 2. Pelar la punta del cable en uno de los extremos en los cinco cables y soldarlos en ese extremo
 3. Agarrar un fragmento de cable de unos 3 o 4cm que nos va a servir para conectar estos cables que hemos preparado al pin correspondiente del esp32. Pelarlo en sus extremos y soldar una terminación adonde soldamos los demás cables. En definitiva tenemos que tener para este entonces un nodo del cual emanen los 5 cables dupont de 30 cm y el cable menor que se va a conectar al esp32.
@@ -104,4 +104,48 @@ Entonces, hay que:
 Repetir este proceso para todos los cables para todos los sensores.
 
 Para el pin de AD0 cabe mencionar antes que a éste se conecta un cable independiente (en contraposición a los cables bifurcados) cuyo otro extremo tiene que ser macho.
+
+# Soldar los cables al Esp32
+
+Antes de empezar, cabe mencionar que los cables deben ir por debajo del Esp32 y no por arriba.
+
+## Pines AD0
+
+Tenemos muchos cables que soldar. Podemos empezar soldando los cables que se van a conectar a los terminales del AD0 en el Esp32. Estos cables tienen que tener un terminal hembra para poder conectarlos al terminal macho del cable dupont de 30cm conectado al pin de AD0 de los sensores. Por ende, tenemos que agarrar un cable con terminal hembra, cortarlo con una longitud de unos 3 o 4 cm, pelar la punta del cable sin el terminal, pincelarlo con estaño y soldarlo al terminal del Esp32 adecuado. La convención seguida es:
+
+| Dedo   | Pin |
+|--------|-----|
+| Middle | 26  |
+| Ring   | 27  |
+| Pinky  | 33  |
+| Thumb  | 17  |
+| Index  | 32  |
+
+## Pines SDA, SCL y Tensión
+
+Son los cables bifurcados (salvo el cable de ground, que veremos a continuación). 
+El cable de alimentación va conectado al pin de 3,3V.
+
+Los cables de SDA y SCL siguen la siguiente convención de pines:
+
+| Terminal| Pin |
+|--------|-----|
+| SDA | 21  |
+| SCL | 22  |
+
+Nuevamente, pelar el extremo a conectar, pincelarlo de estaño, insertarlo en el terminal adecuado y soldar, siempre tratando que no queden expuestos los cables de cobre al aire, es decir, intentando que el recubrimiento de plástico del cable quede pegado a la placa.
+
+## Ground
+
+En el Esp32 Devkit V1 hay un único pin de Ground. Necesitamos conectar dos cables a tierra:
+1. el cable de tierra bifurcado que va a los sensores
+2. el cable de tierra del terminal de salida del step up.
+
+En vez de conectar todo al mismo terminal del esp32, es mucho más sencillo hacer lo siguiente:
+1. Conectar el cable bifurcado al terminal de tierra de salida del step up, ya que hay mucha más superficie ahí para tener dos cables conectados.
+2. Conectar un cable entre el terminal de tierra de salida del step up y el pin de ground del esp32.
+
+## Pin de tensión de 5V
+
+La única conexión que falta realizar es la del pin de 5V que se conecta al terminal de salida positivo del step up. Una vez realizada esa conexión ya tenemos casi todo listo (habría que conectar los pines macho de los ad0 con los pines hembra conectados al esp32). Podemos insertar la batería al portapilas y todos los leds tanto del esp32 como de los sensores deberían encenderse.
 
